@@ -1,4 +1,4 @@
-const C='resultpro-3',CORE=['./','index.html'],EXTRA=['manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const C='resultpro-4',CORE=['./','index.html'],EXTRA=['manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 const FONT='https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap';
 async function fonts(c){const r=await fetch(FONT,{mode:'cors'});if(!r.ok)return;await c.put(FONT,r.clone());const u=[...(await r.text()).matchAll(/url\((https:[^)]+)\)/g)].map(m=>m[1]);await Promise.allSettled(u.map(x=>c.add(x)))}
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(CORE);await Promise.allSettled(EXTRA.map(f=>c.add(f)));self.skipWaiting();try{await fonts(c)}catch(x){}})()));
