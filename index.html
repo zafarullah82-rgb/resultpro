@@ -3,7 +3,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Result Pro">
 <meta name="theme-color" content="#14532d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2314532d'/%3E%3Cpath d='M4 10l8-4 8 4-8 4zM7 12v4c2 2 8 2 10 0v-4' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 @font-face{font-family:LatA;src:local('Arial'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans');unicode-range:U+0020-007F,U+00A0-00FF}
 @font-face{font-family:UrduA;src:local('Jameel Noori Nastaleeq'),local('JameelNooriNastaleeq'),local('Jameel Noori Nastaleeq Regular');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
@@ -555,5 +555,6 @@ $('mb').onclick=()=>$('bar').classList.toggle('open');
 $('bt').addEventListener('click',e=>{if(e.target.closest('[data-v]'))$('bar').classList.remove('open')});
 const d=new Date();$('dt').value=[d.getDate(),d.getMonth()+1,d.getFullYear()].map(x=>String(x).padStart(2,'0')).join('-');
 {let cs=['8','B'];try{cs=(localStorage.getItem('rc9_cur')||'8|B').split('|')}catch(e){}loadClass(cs[0],cs[1])}
-</script><script>if('serviceWorker' in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</script><script>(function(){var say=function(t){var m=document.getElementById('msg');if(m){m.textContent=t;setTimeout(function(){m.textContent=''},9000)}var l=document.getElementById('le');if(l&&document.body.classList.contains('lk')){l.style.color='#166534';l.textContent=t}};
+if(!('serviceWorker' in navigator)||location.protocol=='file:'){return}navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){return caches.match('index.html')}).then(function(x){say(x?'Offline ready \u2713':'Offline not ready. Keep internet on and reopen.')}).catch(function(){say('Offline setup failed. Check that sw.js is uploaded.')})})();</script>
 </body></html>
